@@ -3,14 +3,12 @@
   "tasks": [
     {
       "label": "Conan: install (选择构建类型)",
-      "detail": "选择 Debug/Release 后执行 conan install，缺少二进制时从源码构建，输出到 build/",
+      "detail": "选择 Debug/Release 后执行 conan install，缺少二进制时从源码构建，输出目录由 conanfile.py 的 cmake_layout 决定",
       "type": "shell",
       "command": "conan",
       "args": [
         "install",
         ".",
-        "-of",
-        "build",
         "-s",
         "build_type=${input:conanBuildType}",
         "--build=missing"
@@ -28,14 +26,12 @@
     },
     {
       "label": "Conan: install (高级参数向导)",
-      "detail": "依次选择构建类型、构建策略、输出目录，并可追加任意 conan install 参数",
+      "detail": "依次选择构建类型、构建策略，并可追加任意 conan install 参数，输出目录由 cmake_layout 决定",
       "type": "shell",
       "command": "conan",
       "args": [
         "install",
         ".",
-        "-of",
-        "${input:conanOutputFolder}",
         "-s",
         "build_type=${input:conanBuildTypeAdvanced}",
         "${input:conanBuildMode}",
@@ -54,7 +50,7 @@
     },
     {
       "label": "Conan: install (自由输入参数)",
-      "detail": "直接输入完整的 conan install 参数，例如 -pr:a debug -s build_type=Debug --build=missing -of build",
+      "detail": "直接输入完整的 conan install 参数，例如 -pr:a debug -s build_type=Debug --build=missing",
       "type": "shell",
       "command": "conan",
       "args": [
@@ -147,12 +143,6 @@
       ]
     },
     {
-      "id": "conanOutputFolder",
-      "type": "promptString",
-      "description": "输出目录（-of，相对工作区根目录，默认为 build）",
-      "default": "build"
-    },
-    {
       "id": "conanExtraArgs",
       "type": "promptString",
       "description": "额外参数，可留空。示例：-pr:a debug   或   -o zlib/*:shared=True   或   -s compiler.cppstd=20 -c tools.build:jobs=8   或   --update",
@@ -161,8 +151,8 @@
     {
       "id": "conanFreeArgs",
       "type": "promptString",
-      "description": "输入完整参数（conan install 之后的部分）",
-      "default": "-s build_type=Debug --build=missing -of build"
+      "description": "输入完整参数（conan install 之后的部分；使用 conanfile.py 的 cmake_layout，不需要 -of）",
+      "default": "-s build_type=Debug --build=missing"
     }
   ]
 }

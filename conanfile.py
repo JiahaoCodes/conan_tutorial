@@ -1,4 +1,5 @@
 from conan import ConanFile
+from conan.tools.cmake import cmake_layout
 
 
 class CompressorRecipe(ConanFile):
@@ -6,7 +7,11 @@ class CompressorRecipe(ConanFile):
     generators = "CMakeToolchain", "CMakeDeps"
 
     def requirements(self):
-        self.requires("zlib/1.3.1", "")
+        self.requires("zlib/1.3.1")
+        self.requires("spdlog/1.17.0")
 
     def build_requirements(self):
         self.tool_requires("cmake/3.27.9")
+
+    def layout(self):
+        cmake_layout(self)
