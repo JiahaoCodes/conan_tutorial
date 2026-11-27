@@ -5,6 +5,13 @@
 #include <zlib.h>
 
 int main(void) {
+
+#ifdef NDEBUG
+    printf("Release configuration!\n");
+#else
+    printf("Debug configuration!\n");
+#endif
+
     char buffer_in [256] = {"Conan is a MIT-licensed, Open Source package manager for C and C++ development "
                             "for C and C++ development, allowing development teams to easily and efficiently "
                             "manage their packages and dependencies across platforms and build systems."};
