@@ -1,10 +1,12 @@
 #include <stdlib.h>
-#include <stdio.h>
 #include <string.h>
 
+#include <spdlog/spdlog.h>
 #include <zlib.h>
 
 int main(void) {
+    spdlog::set_pattern("[%Y-%m-%d %H:%M:%S.%e] [%^%l%$] %v");
+
     char buffer_in [256] = {"Conan is a MIT-licensed, Open Source package manager for C and C++ development "
                             "for C and C++ development, allowing development teams to easily and efficiently "
                             "manage their packages and dependencies across platforms and build systems."};
@@ -23,10 +25,11 @@ int main(void) {
     deflate(&defstream, Z_FINISH);
     deflateEnd(&defstream);
 
-    printf("Uncompressed size is: %lu\n", strlen(buffer_in));
-    printf("Compressed size is: %lu\n", strlen(buffer_out));
+    spdlog::info("Uncompressed size is: {}", defstream.total_in);
+    spdlog::info("Compressed size is: {}", defstream.total_out);
 
-    printf("ZLIB VERSION: %s\n", zlibVersion());
-    
+    spdlog::info("ZLIB VERSION: {}", zlibVersion());
+    spdlog::info("spdlog VERSION: {}.{}.{}", SPDLOG_VER_MAJOR, SPDLOG_VER_MINOR, SPDLOG_VER_PATCH);
+
     return EXIT_SUCCESS;
 }

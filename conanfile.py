@@ -10,6 +10,11 @@ class CompressorRecipe(ConanFile):
         self.requires("zlib/1.3.1")
         self.requires("spdlog/1.17.0")
 
+    def configure(self):
+        # spdlog 默认是静态编译库，这里强制使用动态库（DLL）
+        self.options["spdlog/*"].shared = True
+        self.options["spdlog/*"].header_only = False
+
     def build_requirements(self):
         self.tool_requires("cmake/3.27.9")
 
